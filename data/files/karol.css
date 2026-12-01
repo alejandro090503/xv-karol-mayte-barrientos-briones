@@ -411,3 +411,29 @@ h2, h3 { text-shadow: none; }
   50% { box-shadow: inset 0 0 0 1px rgba(233, 201, 160, 1), 0 0 18px 2px rgba(150, 205, 255, .35); } }
 .music-toggle.ky-dispara .ky-bow-flecha { transform: translate(0, -70px) rotate(90deg); opacity: 0; transition: transform .35s cubic-bezier(.4, 0, 1, 1), opacity .3s ease .05s; }
 @media (prefers-reduced-motion: reduce) { .ky-bow-flecha, .ky-bow-arco { transition: none; } .music-toggle .ky-bow { animation: none !important; } }
+
+/* ───────── HERO VALIENTE (1-dic): luna + silueta a caballo; resplandor por elemento ───────── */
+.hero-vertical, .hero-horizontal, .hero-glow img { object-position: 50% 0; }
+.hero-shade { background: linear-gradient(180deg, transparent 0%, transparent 60%, #0c251c55 76%, #0b2219e6 100%); }
+.hero h1, .hero-date, .hero-content > .eyebrow { text-shadow: 0 2px 18px rgba(6, 22, 16, .8); }
+.hero-glow img { opacity: .3; }
+/* a = halo de la luna: respira lento y amplio */
+.hero-glow .ky-glow--a { transform-origin: 50% 17%; animation: kyGlowLuna 6.2s ease-in-out infinite; }
+@keyframes kyGlowLuna {
+  0%, 100% { opacity: .22; transform: scale(.994); }
+  45% { opacity: 1; transform: scale(1.03); }
+  70% { opacity: .62; transform: scale(1.012); }
+}
+/* b = rosas de las esquinas: el latido doble de antes */
+.hero-glow .ky-glow--b { transform-origin: 50% 12%; animation: kyGlowRosa 4.4s ease-in-out infinite; animation-delay: -.6s; }
+/* c = fuegos fatuos: titilan rápido e irregular */
+.hero-glow .ky-glow--c { transform-origin: 45% 44%; animation: kyGlowFatuo 3.1s ease-in-out infinite; animation-delay: -1.1s; }
+@keyframes kyGlowFatuo {
+  0%, 100% { opacity: .18; transform: scale(1); }
+  12% { opacity: .95; }
+  22% { opacity: .45; }
+  38% { opacity: 1; transform: scale(1.012); }
+  55% { opacity: .3; }
+  74% { opacity: .85; transform: scale(1.006); }
+}
+@media (prefers-reduced-motion: reduce) { .hero-glow img { animation: none !important; opacity: .55; } }
