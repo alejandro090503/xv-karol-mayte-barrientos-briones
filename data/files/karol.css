@@ -437,3 +437,19 @@ h2, h3 { text-shadow: none; }
   74% { opacity: .85; transform: scale(1.006); }
 }
 @media (prefers-reduced-motion: reduce) { .hero-glow img { animation: none !important; opacity: .55; } }
+
+/* ───────── Botón arco v2 (1-dic): arco en diagonal + halo difuminado transparente (sin disco ni aro duro) ───────── */
+.music-toggle { filter: drop-shadow(0 0 4px rgba(255, 236, 200, .7)) drop-shadow(0 2px 6px rgba(8, 26, 20, .45)); }
+.music-toggle::before { inset: 14px; border: 0; background: none; }
+.ky-bow {
+  rotate: -42deg;                                   /* el arco queda en diagonal */
+  background: radial-gradient(circle, rgba(255, 238, 205, .30) 0%, rgba(255, 238, 205, .14) 34%, rgba(255, 238, 205, .04) 56%, rgba(255, 238, 205, 0) 70%);
+  box-shadow: none;
+}
+/* sonando: un halo relleno (sin hueco) que respira detrás del arco */
+.music-toggle[aria-pressed="true"] .ky-bow { animation: none; }
+.music-toggle::before { inset: -6px; border: 0; box-shadow: none; opacity: 0;
+  background: radial-gradient(circle, rgba(170, 214, 255, .30) 0%, rgba(170, 214, 255, .12) 38%, rgba(170, 214, 255, 0) 68%); }
+.music-toggle[aria-pressed="true"]::before { opacity: 1; animation: kyArcoHalo 2.6s ease-in-out infinite; }
+@keyframes kyArcoHalo { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.12); } }
+@media (prefers-reduced-motion: reduce) { .music-toggle[aria-pressed="true"]::before { animation: none; } }
