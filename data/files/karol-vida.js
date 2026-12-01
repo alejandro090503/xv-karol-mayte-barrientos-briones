@@ -41,6 +41,9 @@
     [".section > h2", "ky-wave ky-wave--soft"],
     [".rule, .rsvp-divider", "ky-breath"],
     [".heart, .rsvp-divider-heart, .rsvp-ornament", "ky-beat"],
+    [".ky-adorno--princesa, .ky-adorno--caballo", "ky-float ky-float--slow"],
+    [".ky-adorno--diana, .ky-adorno--arco", "ky-bob"],
+    [".ky-adorno--flecha", "ky-float ky-float--sm"],
     ["details", "ky-float ky-float--sm"],
     [".c3-hint, .scroll-cue", "ky-bob"],
   ];

@@ -375,3 +375,12 @@ h2, h3 { text-shadow: none; }
 .ky-sheet { background: rgba(29, 58, 50, .95); }
 .ky-list a.is-active { color: #E9C9A0; }
 .ky-list a span { color: #C9A06E; }
+
+/* Siluetas Valiente: princesa, caballo, diana, flecha y arco */
+.ky-adorno { display: block; height: auto; margin: 0 auto; pointer-events: none; position: relative; z-index: 2; filter: drop-shadow(0 6px 14px rgba(29, 58, 50, .18)); }
+.ky-adorno--princesa { width: 128px; margin-bottom: 14px; }
+.ky-adorno--caballo { width: 170px; margin-bottom: 16px; }
+.ky-adorno--diana { width: 96px; margin: 18px auto 6px; }
+.ky-adorno--flecha { width: min(250px, 70%); margin: 0 auto 22px; }
+.ky-adorno--arco { width: min(230px, 66%); margin: 14px auto 4px; }
+.ending .floral::before { background-image: var(--floral-image) !important; } /* el arco ya va arriba: abajo el ramo de cardos y rosas */
