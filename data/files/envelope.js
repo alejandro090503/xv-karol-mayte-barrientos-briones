@@ -3,7 +3,7 @@
    Flujo: imagen fija a pantalla completa → toque → video → al subir la solapa (SOBRE_CORTE) se funde a la invitación. */
 (() => {
   "use strict";
-  const SOBRE_CORTE = 2.2; // segundos del video: la solapa ya va bien abierta → destello blanco y fundido
+  const SOBRE_CORTE = 4.2; // la solapa abre y salen las luces azules → destello blanco
   const FUNDIDO_MS = 1650; // 0.6 s a blanco + 1 s del blanco a la invitación
   const envelope = document.getElementById("sobre-sello");
   const main = document.querySelector(".phone-preview-shell");

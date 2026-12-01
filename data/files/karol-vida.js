@@ -81,7 +81,7 @@
   document.body.appendChild(cv);
   var ctx = cv.getContext("2d");
   var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var colores = [[255, 255, 255], [214, 140, 165], [196, 150, 168], [168, 164, 176], [141, 181, 150]];
+  var colores = [[150, 205, 255], [120, 185, 255], [190, 228, 255], [255, 255, 255], [214, 140, 165]];
   var motas = [];
   function size() {
     var shell = document.querySelector(".phone-preview-stage");

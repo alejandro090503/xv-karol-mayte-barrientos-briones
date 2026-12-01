@@ -33,24 +33,24 @@
   --ivory: #fbf7f2; /* Fondo marfil y texto sobre fondos oscuros. */
   --paper: #f3eef0; /* Superficies claras secundarias. */
   --blush: #f2d3dd; /* Rosa tenue para transiciones y detalles. */
-  --rose: #B04A6E; /* Rosa de acentos y botones. */
+  --rose: #2E5E4E; /* Rosa de acentos y botones. */
   --rose-dark: #45454B; /* Vino de textos destacados y estados de foco. */
-  --sage: #4F7D5C; /* Borgoña de las secciones oscuras. */
+  --sage: #2E5E4E; /* Borgoña de las secciones oscuras. */
   --sage-dark: #2B2B2F; /* Vino profundo para detalles y botones claros. */
   --ink: #2B2B2F; /* Color principal de lectura sobre marfil. */
   --muted: #5c5c63; /* Texto secundario sobre marfil. */
   --gold: #8DB596; /* Verde salvia: líneas y detalles. */
   --line: #d9d9de; /* Bordes y separadores. */
-  --outside: #d8cdd2; /* Fondo visible fuera de la tarjeta en escritorio. */
+  --outside: #16302a; /* Fondo visible fuera de la tarjeta en escritorio. */
 
   /* ROJO DOMINANTE: superficies y contraste, independientes del sobre. */
-  --red-surface: #EBD7DB; /* Gris de ondas y paneles. */
-  --red-deep: #D9CCD3; /* Gris profundo para bloques de énfasis. */
-  --on-red: #3A3238; /* Texto principal sobre rojo. */
-  --on-red-muted: #5C5259; /* Texto de lectura secundaria sobre rojo. */
-  --on-red-gold: #8E3B58; /* Acento rosa sobre gris. */
-  --backdrop-image: url("/fondos/satin-perla.jpg"); /* Satén compartido; ruta desde full-red.css. */
-  --backdrop-veil: #f3e6e98c; /* Velo vino para conservar el contraste. */
+  --red-surface: #DCE7DF; /* Gris de ondas y paneles. */
+  --red-deep: #CCDDD3; /* Gris profundo para bloques de énfasis. */
+  --on-red: #1F3A33; /* Texto principal sobre rojo. */
+  --on-red-muted: #44584F; /* Texto de lectura secundaria sobre rojo. */
+  --on-red-gold: #8A4F26; /* Acento rosa sobre gris. */
+  --backdrop-image: url("/fondos/fondo-valiente.jpg"); /* Satén compartido; ruta desde full-red.css. */
+  --backdrop-veil: #eef3ee59; /* Velo vino para conservar el contraste. */
   --backdrop-duration: 30s; /* Duración de cada recorrido vertical y zoom. */
 
   /* TIPOGRAFÍA Y RITMO */
@@ -69,8 +69,8 @@
 
   /* TEXTURAS Y DECORACIONES */
   --texture-paper: url("/Decoraciones/sobre/papel-lidia.jpg"); /* Textura del sobre y del papel interior. */
-  --floral-image: url("/Decoraciones/Sueltos/flores_rosa_salvia.png"); /* Ramo suelto rojo y dorado; no es un borde. */
-  --floral-bottom: url("/Decoraciones/Sueltos/flores_rosa_crema.png"); /* Ramo suelto vino y beige para el cierre y la impresión floral inferior del sobre. */
+  --floral-image: url("/Decoraciones/Sueltos/ramo-valiente-a.png"); /* Ramo suelto rojo y dorado; no es un borde. */
+  --floral-bottom: url("/Decoraciones/Sueltos/ramo-valiente-b.png"); /* Ramo suelto vino y beige para el cierre y la impresión floral inferior del sobre. */
   --seal-image: url("/Decoraciones/sobre/sello-metalico-dorado.png"); /* Sello metálico con transparencia y reflejos propios. */
   --paper-grain: 0.25; /* Opacidad de la textura sobre las secciones claras: 0 a 1. */
 
