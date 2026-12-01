@@ -51,7 +51,7 @@
     <link rel="stylesheet" href="data/files/xv.css?v=20261014-sync1" />
     <link rel="stylesheet" href="data/files/full-red.css?v=20260930-7" />
     <link rel="stylesheet" href="data/files/elysium.css?v=3" />
-    <link rel="stylesheet" href="data/files/karol.css?v=23" />
+    <link rel="stylesheet" href="data/files/karol.css?v=24" />
     <script defer src="./JS/gsap.min.js"></script>
     <script defer src="./JS/ScrollTrigger.min.js"></script>
     <script defer src="data/files/core.js?v=20261015-1"></script>
@@ -61,7 +61,7 @@
     <script defer src="data/files/envelope.js?v=valiente1"></script>
     <script defer src="data/files/elysium.js?v=2"></script>
     <script defer src="data/files/karol.js?v=1"></script>
-    <script defer src="data/files/karol-vida.js?v=6"></script>
+    <script defer src="data/files/karol-vida.js?v=7"></script>
   </head>
   <!-- MARK: Configuración general — data-sobre="false" desactiva el sobre; data-event-offset = zona horaria
        de Dolores Hidalgo, Gto. (centro de México). El RSVP va al panel de invitados, NO a WhatsApp. -->
@@ -687,7 +687,7 @@
       </main>
     </div>
 
-    <!-- MARK: Música — pista de fondo y botón fijo para reproducirla o pausarla. -->
+    <!-- MARK: Música — botón arco y flecha (Valiente): sonando = flecha montada y cuerda tensa; pausa = la flecha sale del arco. -->
     <audio id="wedding-audio" src="data/song.mp3" loop preload="none"></audio>
     <button
       type="button"
@@ -697,7 +697,7 @@
       aria-pressed="false"
       hidden
     >
-      <span class="vinyl" aria-hidden="true"><span class="vinyl-label"><span class="vinyl-hole"></span></span></span>
+      <span class="ky-bow" aria-hidden="true"><img class="ky-bow-arco" src="Decoraciones/Sueltos/arco-solo.png" alt="" draggable="false" /><svg class="ky-bow-cuerda" viewBox="0 0 72 72"><polyline points="6.5,37.4 36,37.4 65.5,37.4" /></svg><img class="ky-bow-flecha" src="Decoraciones/Sueltos/flecha-valiente.png" alt="" draggable="false" /></span>
     </button>
     <!-- MARK: Visor del álbum — diálogo de fotografía ampliada con navegación. -->
     <dialog class="lightbox" id="album-dialog" aria-label="Fotografía del álbum">

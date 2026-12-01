@@ -146,3 +146,39 @@
   var rz;
   window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(size, 150); }, { passive: true });
 })();
+
+/* Botón de música arco y flecha: tensa la cuerda cuando suena; al pausar la flecha sale disparada */
+(function () {
+  var btn = document.getElementById("music-toggle");
+  var cuerda = btn && btn.querySelector(".ky-bow-cuerda polyline");
+  if (!btn || !cuerda) return;
+  var reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var TIRADA = 52, SUELTA = 37.4, actual = SUELTA, anim = 0;
+  function pinta(y) { cuerda.setAttribute("points", "6.5,37.4 36," + y.toFixed(2) + " 65.5,37.4"); }
+  function lleva(destino, ms, rebote) {
+    cancelAnimationFrame(anim);
+    var desde = actual, t0 = performance.now();
+    if (reducido) { actual = destino; pinta(destino); return; }
+    (function paso(t) {
+      var k = Math.min(1, (t - t0) / ms);
+      var e = rebote ? 1 - Math.cos(k * Math.PI * 3.5) * Math.pow(1 - k, 2.2) : 1 - Math.pow(1 - k, 3);
+      actual = desde + (destino - desde) * e; pinta(actual);
+      if (k < 1) anim = requestAnimationFrame(paso);
+    })(t0);
+  }
+  var antes = btn.getAttribute("aria-pressed") === "true";
+  pinta(antes ? TIRADA : SUELTA); actual = antes ? TIRADA : SUELTA;
+  new MutationObserver(function () {
+    var suena = btn.getAttribute("aria-pressed") === "true";
+    if (suena === antes) return;
+    antes = suena;
+    if (suena) {
+      btn.classList.remove("ky-dispara");
+      lleva(TIRADA, 520, false);
+    } else {
+      btn.classList.add("ky-dispara");                 // la flecha sale volando hacia arriba
+      lleva(SUELTA, 700, true);                        // la cuerda vibra al soltarse
+      setTimeout(function () { btn.classList.remove("ky-dispara"); }, 420);  // y reaparece fuera del arco
+    }
+  }).observe(btn, { attributes: true, attributeFilter: ["aria-pressed"] });
+})();
