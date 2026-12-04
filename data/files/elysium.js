@@ -296,6 +296,7 @@
       gTitle.textContent = "Gracias por avisarme";
       gSub.textContent = "Lamento que no puedas acompañarme. Te voy a extrañar.";
     }
+    setFeedback("");
     bandeja.hidden = true;
     gracias.hidden = false;
     editar.disabled = frozen;
