@@ -521,17 +521,27 @@
 
 
 
-        <!-- MARK: Google Fotos — sección opcional para que invitados suban sus fotos.
-             Sustituir el enlace por el álbum compartido del evento antes de activar.
-        <section class="section paper google-photos" id="google-fotos">
+        <!-- MARK: Álbum de fotos (panel de invitados) — QR → /album → panel-invitados/subir/xv-karol-mayte-barrientos-briones.
+             Se desbloquea el día del evento (la base además rechaza fotos antes). -->
+        <section class="section paper google-photos" id="album">
           <span class="eyebrow" data-reveal>Guarda cada instante</span>
           <img class="google-photos__icon" src="./Iconos/camara.png" alt="" aria-hidden="true" loading="lazy" />
-          <h2 data-reveal>Comparte tus<br /><span class="script">momentos</span></h2>
-          <p class="section-intro">Ayúdanos a guardar los recuerdos de este día. Sube tus fotos y videos a nuestro álbum compartido.</p>
-          <img class="google-photos__qr" src="data/google-fotos-qr.png" alt="Código QR del álbum compartido de Karol Mayte" loading="lazy" />
-          <a class="button button--outline" href="URL_DEL_ALBUM_DE_XV" target="_blank" rel="noopener noreferrer">Abrir Google Fotos <svg class="button__arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up-right" /></svg></a>
+          <h2 data-reveal>Álbum de<br /><span class="script">fotos</span></h2>
+          <p class="section-intro">Ayúdame a guardar cada momento: sube aquí las fotos que tomes durante el evento.</p>
+          <div class="album-qr" data-fecha="2026-12-26">
+            <img class="google-photos__qr" src="qr-album.png" alt="Código QR del álbum de fotos" width="220" height="220" loading="lazy" />
+            <a class="button button--outline album-btn" href="/album">Subir mis fotos</a>
+          </div>
+          <p class="section-intro album-aviso">El álbum de fotos se habilita el día del evento. Regresa aquí y sube todas tus fotos de la noche ✨</p>
         </section>
-        -->
+        <script>
+          (function () {
+            var box = document.querySelector(".album-qr");
+            if (!box) return;
+            var p = box.dataset.fecha.split("-");
+            if (new Date() < new Date(+p[0], +p[1] - 1, +p[2], 0, 0, 0)) box.classList.add("bloqueado");
+          })();
+        </script>
 
         <!-- MARK: Instagram — hashtag y enlace para compartir fotografías del evento. -->
         <section class="section social section--wave-panel">
@@ -617,6 +627,16 @@
                   <button class="rsvp-toggle-btn" id="btnYes" type="button">Asistiré</button>
                   <button class="rsvp-toggle-btn" id="btnNo" type="button">No podré asistir</button>
                 </div>
+                <!-- Contador: cuántos de sus pases va a ocupar -->
+                <div class="rsvp-contador-wrap" id="rsvp-contador-wrap" hidden>
+                  <p class="rsvp-contador-nota" id="rsvp-contador-nota"></p>
+                  <div class="rsvp-contador" id="rsvp-contador">
+                    <button class="rsvp-contador-btn" id="rsvp-menos" type="button" aria-label="Quitar un pase">&minus;</button>
+                    <span class="rsvp-contador-valor" id="rsvp-contador-valor" aria-live="polite">1</span>
+                    <button class="rsvp-contador-btn" id="rsvp-mas" type="button" aria-label="Agregar un pase">+</button>
+                  </div>
+                  <p class="rsvp-contador-pie" id="rsvp-contador-pie"></p>
+                </div>
                 <div class="rsvp-fields" id="namesContainer" hidden></div>
                 <button class="rsvp-btn breathe" id="btnEnviar" type="button"><span id="rsvp-btn-text">Confirmar asistencia</span></button>
               </div>
@@ -629,7 +649,7 @@
               <p id="rsvp-feedback" aria-live="polite"></p>
               <div class="rsvp-deadline">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>
-                <span id="rsvp-deadline-text">Confirma tu asistencia lo antes posible</span>
+                <span id="rsvp-deadline-text">Confirma antes del 15 de diciembre de 2026</span>
               </div>
             </div>
           </div>

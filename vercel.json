@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/album",
+      "destination": "https://panel-invitados.vercel.app/subir/xv-karol-mayte-barrientos-briones",
+      "permanent": false
+    }
+  ]
+}

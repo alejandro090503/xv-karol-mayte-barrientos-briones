@@ -162,7 +162,8 @@
   window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(layout, 150); }, { passive: true });
 })();
 
-/* ── Card de confirmación: ?para=Nombre&pases=N → Panel de Invitados (panel-invitados.vercel.app) ──
+/* ── Card de confirmación (X pases) → Panel de Invitados (panel-invitados.vercel.app) ──
+   Link del panel: ?i=<base64url "nombre|pases|menores"> (también acepta ?para=&pases=).
    Contrato: POST /api/confirmar { nombre, url_boda, estado: 'confirmado'|'declino', pases_confirmados, nombres_confirmados }
    Precarga: GET /api/confirmar?nombre=<para>&url_boda=<url>. Nunca WhatsApp. */
 (function () {
@@ -170,15 +171,30 @@
   if (!btnYes) return;
   var API = "https://panel-invitados.vercel.app/api/confirmar";
   var URL_BODA = "https://xv-karol-mayte-barrientos-briones.vercel.app";
-  // PENDIENTE: fecha límite RSVP. Al confirmarla, poner aquí "2026-12-XXT23:59:59-06:00"
-  // y el mismo texto en #rsvp-deadline-text ("Confirma antes del …").
-  var DEADLINE = null;
-  var frozen = DEADLINE ? Date.now() > new Date(DEADLINE).getTime() : false;
+  /* Fecha límite: mismo día que el texto #rsvp-deadline-text */
+  var DEADLINE = "2026-12-15T23:59:59-06:00";
+  var frozen = Date.now() > new Date(DEADLINE).getTime();
+  var bloqueado = false;
 
-  var limit = Math.min(16, Math.max(1, Number(document.body.dataset.guestLimit) || 16));
+  function decodeInvite(tok) {
+    try {
+      var b64 = tok.replace(/-/g, "+").replace(/_/g, "/");
+      while (b64.length % 4) b64 += "=";
+      var bin = atob(b64), bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      var pr = new TextDecoder().decode(bytes).split("|");
+      return { para: (pr[0] || "").trim(), pases: parseInt(pr[1], 10) || 1 };
+    } catch (e) { return null; }
+  }
+
   var q = new URLSearchParams(location.search);
-  var para = (q.get("para") || q.get("nombre") || "").trim();
-  var pases = Math.min(limit, Math.max(1, parseInt(q.get("pases"), 10) || 1));
+  var para = "", rawP = 1;
+  var tok = q.get("i");
+  if (tok) { var dec = decodeInvite(tok); if (dec && dec.para) { para = dec.para; rawP = dec.pases; } }
+  if (!para) { para = (q.get("para") || q.get("nombre") || "").trim(); rawP = parseInt(q.get("pases"), 10); }
+  var pasesAsignados = (isNaN(rawP) || rawP < 1 || rawP > 20) ? 1 : rawP;
+  var pasesAUsar = 1;
+  var savedNames = [];
 
   var btnNo = document.getElementById("btnNo");
   var note = document.getElementById("rsvpPasesNote");
@@ -192,36 +208,83 @@
   var gSub = document.getElementById("rsvp-gracias-sub");
   var editar = document.getElementById("rsvp-editar-btn");
   var feed = document.getElementById("rsvp-feedback");
+  var contWrap = document.getElementById("rsvp-contador-wrap");
+  var contBox = document.getElementById("rsvp-contador");
+  var contNota = document.getElementById("rsvp-contador-nota");
+  var contValor = document.getElementById("rsvp-contador-valor");
+  var contPie = document.getElementById("rsvp-contador-pie");
+  var btnMenos = document.getElementById("rsvp-menos");
+  var btnMas = document.getElementById("rsvp-mas");
   var choice = "";
 
-  num.textContent = pases;
-  note.textContent = para
-    ? para + ", " + (pases === 1 ? "tienes 1 pase reservado" : "tienes " + pases + " pases reservados")
-    : "";
-
-  for (var i = 0; i < pases; i++) {
-    var inp = document.createElement("input");
-    inp.type = "text";
-    inp.className = "rsvp-input";
-    inp.maxLength = 80;
-    inp.autocomplete = i === 0 ? "name" : "off";
-    inp.placeholder = "Nombre completo del invitado " + (i + 1);
-    inp.setAttribute("aria-label", inp.placeholder);
-    names.appendChild(inp);
-  }
+  function setFeedback(t) { feed.textContent = t || ""; }
   function inputs() { return Array.prototype.slice.call(names.querySelectorAll("input")); }
 
-  function setFeedback(t) { feed.textContent = t || ""; }
+  function pintaEncabezado() {
+    num.textContent = pasesAsignados;
+    note.textContent = para
+      ? para + ", " + (pasesAsignados === 1 ? "tienes 1 pase reservado" : "tienes " + pasesAsignados + " pases reservados")
+      : "Abre el enlace personal que te enviaron para confirmar tu asistencia.";
+  }
+
+  function renderFields(n) {
+    inputs().forEach(function (x, i) { savedNames[i] = x.value; });
+    names.innerHTML = "";
+    for (var i = 0; i < n; i++) {
+      var inp = document.createElement("input");
+      inp.type = "text";
+      inp.className = "rsvp-input";
+      inp.maxLength = 80;
+      inp.autocomplete = "off";
+      inp.placeholder = "Nombre completo del invitado " + (i + 1);
+      inp.setAttribute("aria-label", inp.placeholder);
+      inp.value = savedNames[i] || "";
+      inp.disabled = frozen || bloqueado;
+      (function (idx) {
+        inp.addEventListener("input", function () { savedNames[idx] = this.value; this.classList.remove("rsvp-input-falta"); });
+      })(i);
+      names.appendChild(inp);
+    }
+  }
+
+  function pintaContador() {
+    var cerrado = frozen || bloqueado;
+    contValor.textContent = pasesAUsar;
+    btnMenos.disabled = cerrado || pasesAUsar <= 1;
+    btnMas.disabled = cerrado || pasesAUsar >= pasesAsignados;
+    contNota.textContent = pasesAsignados === 1
+      ? "Tienes 1 pase reservado para ti."
+      : "Tienes " + pasesAsignados + " pases reservados. Aumenta el número de pases que vayas a ocupar.";
+    var multi = pasesAsignados > 1;
+    contBox.style.display = multi ? "flex" : "none";
+    contPie.style.display = multi ? "block" : "none";
+    contPie.textContent = pasesAUsar >= pasesAsignados
+      ? "Estás usando todos tus pases"
+      : pasesAUsar + " de " + pasesAsignados + " pases";
+  }
+
+  function setPases(n) {
+    n = Math.max(1, Math.min(pasesAsignados, n));
+    if (n === pasesAUsar) return;
+    pasesAUsar = n;
+    pintaContador();
+    renderFields(pasesAUsar);
+    setFeedback("");
+  }
+  btnMenos.addEventListener("click", function () { if (!frozen && !bloqueado) setPases(pasesAUsar - 1); });
+  btnMas.addEventListener("click", function () { if (!frozen && !bloqueado) setPases(pasesAUsar + 1); });
+
   function select(c) {
     choice = c;
     btnYes.className = "rsvp-toggle-btn" + (c === "yes" ? " selected-yes" : "");
     btnNo.className = "rsvp-toggle-btn" + (c === "no" ? " selected-no" : "");
     names.hidden = c !== "yes";
-    if (c === "no") inputs().forEach(function (x) { x.value = ""; });
+    contWrap.hidden = c !== "yes";
+    if (c === "yes") { pintaContador(); renderFields(pasesAUsar); }
     setFeedback("");
   }
-  btnYes.addEventListener("click", function () { if (!frozen) select("yes"); });
-  btnNo.addEventListener("click", function () { if (!frozen) select("no"); });
+  btnYes.addEventListener("click", function () { if (!frozen && !bloqueado) select("yes"); });
+  btnNo.addEventListener("click", function () { if (!frozen && !bloqueado) select("no"); });
 
   function mostrarGracias(estado, lista) {
     if (estado === "confirmado") {
@@ -236,13 +299,14 @@
     bandeja.hidden = true;
     gracias.hidden = false;
     editar.disabled = frozen;
+    editar.style.display = bloqueado ? "none" : "";
   }
-  function abrirBandeja() {
+  editar.addEventListener("click", function () {
+    if (frozen || bloqueado) return;
     gracias.hidden = true;
     bandeja.hidden = false;
     setFeedback("");
-  }
-  editar.addEventListener("click", function () { if (!frozen) abrirBandeja(); });
+  });
 
   function confetti() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -263,33 +327,90 @@
     }
   }
 
-  if (frozen) {
-    send.disabled = true;
-    btnText.textContent = "Confirmaciones cerradas";
+  function cerrar(texto) {
+    btnYes.disabled = true; btnNo.disabled = true; send.disabled = true;
+    btnMenos.disabled = true; btnMas.disabled = true;
+    inputs().forEach(function (x) { x.disabled = true; });
+    btnText.textContent = texto;
+  }
+  function applyFreeze() {
+    if (!frozen) return;
+    cerrar("Confirmaciones cerradas");
+    editar.disabled = true;
+    setFeedback("La fecha para confirmar asistencia ya pasó.");
   }
 
-  // Precarga: si ya respondió, la sección arranca cerrada con el agradecimiento.
+  pintaEncabezado();
+  contWrap.hidden = true;
+
   if (para) {
+    btnYes.disabled = true; btnNo.disabled = true;
     fetch(API + "?nombre=" + encodeURIComponent(para) + "&url_boda=" + encodeURIComponent(URL_BODA))
-      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (r) { return r.json(); })
       .then(function (d) {
-        var inv = d && (d.invitado || d);
-        if (!inv || !inv.estado || (inv.estado !== "confirmado" && inv.estado !== "declino")) return;
-        var guardados = inv.nombres_confirmados || [];
-        select(inv.estado === "confirmado" ? "yes" : "no");
-        inputs().forEach(function (x, k) { if (guardados[k]) x.value = guardados[k]; });
-        btnText.textContent = frozen ? "Confirmaciones cerradas" : "Actualizar respuesta";
-        mostrarGracias(inv.estado, guardados);
+        var inv = d && d.invitado;
+        /* Si el panel no conoce este link no se deja confirmar (crearía una invitación nueva). */
+        if (!inv) {
+          cerrar("Confirmar asistencia");
+          setFeedback("No encontramos tu invitación. Pide a la familia que te envíen tu enlace de nuevo.");
+          applyFreeze();
+          return;
+        }
+        if (typeof inv.pases === "number" && inv.pases > 0 && inv.pases <= 20) pasesAsignados = inv.pases;
+        if (pasesAUsar > pasesAsignados) pasesAUsar = pasesAsignados;
+        pintaEncabezado();
+        if (!frozen) { btnYes.disabled = false; btnNo.disabled = false; }
+        if (inv.estado === "confirmado" || inv.estado === "declino") {
+          savedNames = (inv.nombres_confirmados || []).slice();
+          pasesAUsar = Math.min(pasesAsignados, Math.max(1, savedNames.length));
+          select(inv.estado === "confirmado" ? "yes" : "no");
+          btnText.textContent = "Actualizar respuesta";
+          mostrarGracias(inv.estado, inv.nombres_confirmados || []);
+        }
+        if (inv.bloqueado) {
+          bloqueado = true;
+          cerrar("Confirmaciones cerradas");
+          editar.style.display = "none";
+          setFeedback("Las confirmaciones de esta invitación ya están cerradas. Si necesitas un cambio, contacta a la familia.");
+        }
+        applyFreeze();
       })
-      .catch(function () {});
+      .catch(function () {
+        if (!frozen) { btnYes.disabled = false; btnNo.disabled = false; }
+        applyFreeze();
+      });
+  } else {
+    /* Sin link personal no hay invitación que actualizar */
+    cerrar("Confirmar asistencia");
+    document.getElementById("rsvp-pases-num").parentNode.style.display = "none";
+    applyFreeze();
   }
 
   send.addEventListener("click", function () {
-    if (frozen) return;
-    if (!para) { setFeedback("Abre tu invitación desde el enlace personal que te enviaron para poder confirmar."); return; }
+    if (frozen || bloqueado || !para) return;
     if (!choice) { setFeedback("Elige si podrás asistir."); btnYes.focus(); return; }
-    var lista = inputs().map(function (x) { return x.value.trim(); }).filter(Boolean);
-    if (choice === "yes" && !lista.length) { setFeedback("Escribe al menos un nombre."); inputs()[0].focus(); return; }
+    var lista = [];
+    if (choice === "yes") {
+      var ins = inputs();
+      lista = ins.map(function (x) { return x.value.trim(); }).filter(Boolean);
+      if (!lista.length) { setFeedback("Escribe al menos un nombre."); ins[0].focus(); return; }
+      var doble = ins.filter(function (x) { return /[&\/+,]|\s(y|and)\s/i.test(x.value.trim()); })[0];
+      if (doble) {
+        doble.classList.add("rsvp-input-falta");
+        setFeedback("Escribe un solo nombre por campo. Si asisten más personas, sube el contador y escribe cada nombre en su campo.");
+        doble.focus();
+        return;
+      }
+      var vacios = ins.filter(function (x) { return !x.value.trim(); });
+      if (vacios.length) {
+        vacios.forEach(function (x) { x.classList.add("rsvp-input-falta"); });
+        var faltan = vacios.length;
+        setFeedback("Elegiste " + pasesAUsar + " pases pero escribiste " + lista.length + (lista.length === 1 ? " nombre" : " nombres") +
+          ". Escribe " + (faltan === 1 ? "el nombre que falta" : "los " + faltan + " nombres que faltan") + " o baja el contador.");
+        vacios[0].focus();
+        return;
+      }
+    }
     var estado = choice === "yes" ? "confirmado" : "declino";
     send.disabled = true;
     btnText.textContent = "Enviando…";
@@ -311,7 +432,7 @@
           btnText.textContent = "Confirmar asistencia";
           setFeedback(res.status === 410
             ? "Esta invitación ya no está activa. Comunícate con la familia."
-            : "No pudimos guardar tu respuesta. Intenta de nuevo en un momento.");
+            : (res.d && res.d.error ? "No pudimos guardar tu respuesta (" + res.d.error + "). Intenta de nuevo." : "No pudimos guardar tu respuesta. Intenta de nuevo en un momento."));
           return;
         }
         btnText.textContent = "Actualizar respuesta";

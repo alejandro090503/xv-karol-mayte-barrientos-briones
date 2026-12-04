@@ -453,3 +453,24 @@ h2, h3 { text-shadow: none; }
 .music-toggle[aria-pressed="true"]::before { opacity: 1; animation: kyArcoHalo 2.6s ease-in-out infinite; }
 @keyframes kyArcoHalo { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .music-toggle[aria-pressed="true"]::before { animation: none; } }
+
+
+/* ── RSVP X pases: contador de pases a usar ── */
+.rsvp-contador-wrap{max-width:420px;margin:4px auto 18px;text-align:center}
+.rsvp-contador-wrap[hidden]{display:none!important}
+.rsvp-contador-nota{font-family:var(--font-display);font-style:italic;font-size:17px;line-height:1.5;color:var(--ink);margin:0 auto 12px}
+.rsvp-contador{display:flex;align-items:center;justify-content:center;gap:18px;padding:10px 16px;background:rgba(46,94,78,.07);border:1px solid rgba(46,94,78,.28);border-radius:14px}
+.rsvp-contador-btn{width:46px;height:46px;flex-shrink:0;border-radius:50%;border:1.5px solid #2E5E4E;background:#fff;color:#2E5E4E;font-size:26px;font-weight:700;line-height:1;cursor:pointer;transition:background .2s,color .2s}
+.rsvp-contador-btn:hover:not(:disabled){background:#2E5E4E;color:#fff}
+.rsvp-contador-btn:disabled{opacity:.35;cursor:default}
+.rsvp-contador-valor{font-family:var(--font-display);font-size:40px;font-weight:600;color:#2E5E4E;line-height:1;min-width:56px;text-align:center}
+.rsvp-contador-pie{font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#2E5E4E;margin:10px auto 0}
+.rsvp-input.rsvp-input-falta{border-color:#B04A6E!important;box-shadow:0 0 0 3px rgba(176,74,110,.18)!important}
+#rsvp-feedback:not(:empty){display:block!important}
+
+/* ── Álbum de fotos: QR con blur hasta el día del evento ── */
+.album-qr{display:flex;flex-direction:column;align-items:center;gap:16px}
+.album-qr.bloqueado img{filter:blur(7px);opacity:.75}
+.album-qr.bloqueado .album-btn{pointer-events:none;opacity:.45!important}
+.album-qr:not(.bloqueado) + .album-aviso{display:none}
+.album-aviso{margin-top:18px}
