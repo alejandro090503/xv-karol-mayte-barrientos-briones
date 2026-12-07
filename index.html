@@ -59,7 +59,7 @@
     <script defer src="data/files/parallax.js?v=20261014-sync1"></script>
     <script defer src="data/files/background.js?v=20260930-2"></script>
     <script defer src="data/files/envelope.js?v=valiente1"></script>
-    <script defer src="data/files/elysium.js?v=2"></script>
+    <script defer src="data/files/elysium.js?v=3"></script>
     <script defer src="data/files/karol.js?v=1"></script>
     <script defer src="data/files/karol-vida.js?v=7"></script>
   </head>
@@ -457,7 +457,7 @@
           </svg>
         </section>
 
-        <!-- MARK: Regalos — mesa de regalos, lluvia de sobres y datos para transferencia. -->
+        <!-- MARK: Regalos — mesa de regalos y datos para transferencia. -->
         <section class="section paper gifts" id="regalos">
           <div class="ink-bg ink-e flip" aria-hidden="true"><i style="background-image:url(/ink/top.webp)"></i></div>
           <div class="floral" aria-hidden="true"></div>
@@ -483,18 +483,6 @@
               <h3>Mesa de regalos</h3>
               <!-- PENDIENTE: tienda y número de evento de la mesa de regalos. -->
               <p class="por-confirmar">Por confirmar</p>
-            </div>
-            <!-- MARK: Lluvia de sobres — explica la opción de regalo en efectivo. -->
-            <div class="gift-option" data-reveal>
-              <img
-                class="gift-icon"
-                data-svg-inline
-                src="./Iconos/lluvia-sobres-lidia.svg"
-                alt=""
-                aria-hidden="true"
-              />
-              <h3>Lluvia de sobres</h3>
-              <p>Es la tradición de regalar dinero en efectivo dentro de un sobre.</p>
             </div>
           </div>
           <!-- MARK: Transferencia — panel desplegable; datos por confirmar. -->
@@ -592,7 +580,7 @@
 
         <!-- MARK: Pase dentro de la invitación — variante PHP activa. -->
         
-        <!-- MARK: Confirmación RSVP — card con pases; envía la respuesta al Panel de Invitados
+        <!-- MARK: Confirmación RSVP — un nombre, se envía por WhatsApp a la mamá (524181122566); ya no usa el Panel de Invitados
              (panel-invitados.vercel.app/api/confirmar). Link personalizado: ?para=Familia%20Pérez&pases=3 -->
         <section class="section rsvp-section" id="confirmacion">
           <div class="ink-bg ink-h ink-oval" aria-hidden="true"><i style="background-image:url(/ink/oval.webp)"></i></div>
@@ -615,36 +603,21 @@
               </svg>
               <span class="rsvp-eyebrow">Confirmación</span>
               <h2 class="rsvp-title">¿Me acompañas?</h2>
-              <p class="rsvp-text">Me hará muy feliz compartir este día contigo. Confírmame tu asistencia para preparar todo con mucho cariño.</p>
+              <p class="rsvp-text">Me hará muy feliz compartir este día contigo. Escribe tu nombre y confírmame tu asistencia por WhatsApp para preparar todo con mucho cariño.</p>
               <div class="rsvp-divider"><svg class="rsvp-divider-heart" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.593c-5.63-5.539-11-10.297-11-14.402 0-3.791 3.068-5.191 5.281-5.191 1.312 0 4.151.501 5.719 4.457 1.59-3.968 4.464-4.447 5.726-4.447 2.54 0 5.274 1.621 5.274 5.181 0 4.069-5.136 8.625-11 14.402z"/></svg></div>
-              <p id="rsvpPasesNote"></p>
-              <div class="rsvp-pases-display">
-                <div class="rsvp-pases-label">Pases reservados</div>
-                <div class="rsvp-pases-num" id="rsvp-pases-num">1</div>
-              </div>
               <div id="rsvp-bandeja">
                 <div class="rsvp-toggle">
                   <button class="rsvp-toggle-btn" id="btnYes" type="button">Asistiré</button>
                   <button class="rsvp-toggle-btn" id="btnNo" type="button">No podré asistir</button>
                 </div>
-                <!-- Contador: cuántos de sus pases va a ocupar -->
-                <div class="rsvp-contador-wrap" id="rsvp-contador-wrap" hidden>
-                  <p class="rsvp-contador-nota" id="rsvp-contador-nota"></p>
-                  <div class="rsvp-contador" id="rsvp-contador">
-                    <button class="rsvp-contador-btn" id="rsvp-menos" type="button" aria-label="Quitar un pase">&minus;</button>
-                    <span class="rsvp-contador-valor" id="rsvp-contador-valor" aria-live="polite">1</span>
-                    <button class="rsvp-contador-btn" id="rsvp-mas" type="button" aria-label="Agregar un pase">+</button>
-                  </div>
-                  <p class="rsvp-contador-pie" id="rsvp-contador-pie"></p>
-                </div>
-                <div class="rsvp-fields" id="namesContainer" hidden></div>
+                <div class="rsvp-fields" id="namesContainer"></div>
                 <button class="rsvp-btn breathe" id="btnEnviar" type="button"><span id="rsvp-btn-text">Confirmar asistencia</span></button>
               </div>
               <div class="rsvp-gracias" id="rsvp-gracias" hidden>
                 <svg class="rsvp-gracias-icon" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="8.5 12.5 11 15 16 9.5"/></svg>
                 <p class="rsvp-gracias-title" id="rsvp-gracias-title"></p>
                 <p class="rsvp-gracias-sub" id="rsvp-gracias-sub"></p>
-                <button class="rsvp-editar-btn" id="rsvp-editar-btn" type="button">Modificar mi respuesta</button>
+                <button class="rsvp-editar-btn" id="rsvp-editar-btn" type="button">Enviar otra confirmación</button>
               </div>
               <p id="rsvp-feedback" aria-live="polite"></p>
               <div class="rsvp-deadline">
