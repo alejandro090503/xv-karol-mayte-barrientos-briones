@@ -474,3 +474,6 @@ h2, h3 { text-shadow: none; }
 .album-qr.bloqueado .album-btn{pointer-events:none;opacity:.45!important}
 .album-qr:not(.bloqueado) + .album-aviso{display:none}
 .album-aviso{margin-top:18px}
+
+/* Itinerario: actividades sin hora (Vals, Baile) — 8-dic */
+#itinerario time:empty { display: none; }

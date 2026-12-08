@@ -51,7 +51,7 @@
     <link rel="stylesheet" href="data/files/xv.css?v=20261014-sync1" />
     <link rel="stylesheet" href="data/files/full-red.css?v=20260930-7" />
     <link rel="stylesheet" href="data/files/elysium.css?v=3" />
-    <link rel="stylesheet" href="data/files/karol.css?v=26" />
+    <link rel="stylesheet" href="data/files/karol.css?v=27" />
     <script defer src="./JS/gsap.min.js"></script>
     <script defer src="./JS/ScrollTrigger.min.js"></script>
     <script defer src="data/files/core.js?v=20261015-1"></script>
@@ -425,9 +425,9 @@
             { nombre: "Caminata al templo con banda y caballos", hora: "Al salir del salón", icono: "baile" },
             { nombre: "Misa", hora: "3:00 PM", icono: "iglesia" },
             { nombre: "Recepción", hora: "Al terminar la misa", icono: "recepcion" },
-            { nombre: "Vals", hora: "Por confirmar", icono: "vals" },
+            { nombre: "Vals", hora: "", icono: "vals" },
             { nombre: "Cena", hora: "5:00 PM", icono: "cena" },
-            { nombre: "Baile", hora: "Por confirmar", icono: "baile" },
+            { nombre: "Baile", hora: "", icono: "baile" },
           ];
         </script>
         <!-- MARK: Código de vestimenta — textos literales enviados por el cliente. -->
@@ -457,55 +457,6 @@
           </svg>
         </section>
 
-        <!-- MARK: Regalos — mesa de regalos y datos para transferencia. -->
-        <section class="section paper gifts" id="regalos">
-          <div class="ink-bg ink-e flip" aria-hidden="true"><i style="background-image:url(/ink/top.webp)"></i></div>
-          <div class="floral" aria-hidden="true"></div>
-          <span class="eyebrow" data-reveal>Detalles con cariño</span>
-          <h2 data-reveal>
-            Tu presencia es
-            <br />
-            mi mejor regalo
-          </h2>
-          <p class="section-intro" data-reveal>
-            Tu compañía es lo que más deseo. Si quieres darme un detalle, te comparto estas opciones:
-          </p>
-          <div class="gift-options">
-            <!-- MARK: Mesa de regalos — PENDIENTE enlace del cliente. -->
-            <div class="gift-option" data-reveal>
-              <img
-                class="gift-icon"
-                data-svg-inline
-                src="./Iconos/regalo-lidia.svg"
-                alt=""
-                aria-hidden="true"
-              />
-              <h3>Mesa de regalos</h3>
-              <!-- PENDIENTE: tienda y número de evento de la mesa de regalos. -->
-              <p class="por-confirmar">Por confirmar</p>
-            </div>
-          </div>
-          <!-- MARK: Transferencia — panel desplegable; datos por confirmar. -->
-          <details>
-            <summary>
-              <span class="summary-label">
-                <img
-                  class="transfer-icon"
-                  data-svg-inline
-                  src="./Iconos/transferencia-lidia.svg"
-                  alt=""
-                  aria-hidden="true"
-                />
-                Datos para transferencia
-              </span>
-            </summary>
-            <!-- PENDIENTE: titular, banco y CLABE/cuenta. Al tenerlos, restaurar #bank-account + botón #copy-account. -->
-            <div class="bank-details">
-              <p class="por-confirmar">Por confirmar</p>
-              <p class="small">Compartiremos los datos muy pronto.</p>
-            </div>
-          </details>
-        </section>
 
 
 
